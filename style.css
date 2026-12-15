@@ -1,0 +1,33 @@
+body {
+    font-size: 12;
+    font-family: "Modern Antiqua", Arial, Helvetica, sans-serif;
+    background-color: azure;
+}
+
+h1 {
+    color: red;
+    text-align: center;
+}
+
+.container {
+    height: auto;
+    background-color: rgb(255, 206, 206);
+    border-radius: 10px;
+    border-color: red;
+    border-style: dashed;
+    border-width: 3px;
+    padding: 10px;
+    box-shadow: 7px 7px 12px var red;
+    width: 100%;
+    max-width: 750px;
+    box-sizing: border-box;
+    margin: 30px auto;
+}
+
+.letter-input {
+    font-family: "Playpen Sans", Arial, Helvetica, sans-serif;
+}
+
+.container h1{
+    color: rgb(255, 166, 0);
+}
