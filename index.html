@@ -11,10 +11,17 @@
 </head>
 <body>
     <h1>Letter to Santa</h1>
-    <p style="text-align: center;">Write your letter to Santa, answer the elves' questions, and get your gifts!</p>
+    <p style="text-align: center;">Write what you'd like from Santa, answer the elves' questions, and get your gifts!</p>
     <div class="container">
         <h1>What would you like?</h1>
-        <input type="text" class="letter-input">
+        <div class="input-row">
+            <input type="text" class="letter-input" id="wish-input">
+            <button id="add-button">Add</button>
+        </div>
+        <ul id="wish-list"></ul>
+        <button id="send-to-elves" disabled>Send list to the elves</button>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

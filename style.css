@@ -1,5 +1,5 @@
 body {
-    font-size: 12;
+    font-size: 16px;
     font-family: "Modern Antiqua", Arial, Helvetica, sans-serif;
     background-color: azure;
 }
@@ -30,4 +30,37 @@ h1 {
 
 .container h1{
     color: rgb(255, 166, 0);
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.letter-input {
+    flex: 1;
+    padding: 5px;
+    border-color: red;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(255, 80, 109);
+    color: black;
+}
+
+button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
 }
