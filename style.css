@@ -64,3 +64,7 @@ button:disabled {
     background-color: gray;
     cursor: not-allowed;
 }
+
+#send-to-elves {
+    width: 100%;
+}
