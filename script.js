@@ -247,11 +247,11 @@ restartButton.addEventListener("click", function(){
 musicButton.addEventListener("click", function(){
     if(music.paused) {
         music.play();
-        musicButton.textContent = "Pause music";
+        musicButton.textContent = "Pause";
     }
     else {
         music.pause();
-        musicButton.textContent = "Play music";
+        musicButton.textContent = "Play";
     }
 })
 

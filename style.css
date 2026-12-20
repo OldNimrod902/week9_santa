@@ -44,6 +44,20 @@ h2 {
     color: rgb(105, 22, 22);
 }
 
+.musicplayer {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 450px;
+    outline: none;
+    border-style: solid;
+    border-color: rgb(0, 128, 21);
+    box-shadow: none;
+    display: flex;
+    background: radial-gradient(circle, rgb(255, 222, 222) 0%, rgb(227, 150, 150) 100%);
+}
+
 .santa {
     outline: none;
     border-color: gray;
@@ -155,25 +169,22 @@ button:disabled {
 }
 
 #music-button {
-    width: 100%;
     display: block;
     color: rgb(0, 128, 21);
     background-color: rgb(195, 255, 195);
 }
 
 #music-button:hover {
-    width: 100%;
     display: block;
     color: rgb(195, 255, 195);
     background-color: rgb(0, 128, 21);
     outline-color: rgb(0, 128, 21);
-
 }
 
 #volume-slider{
     accent-color: rgb(0, 128, 21);
     width: 100%;
-    margin-top: 10px;
+    margin-right: 10px;
 }
 
 hr {
