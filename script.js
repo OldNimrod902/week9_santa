@@ -168,7 +168,7 @@ const questions = [
     {
         text: "How did you handle the dishes this year?",
         answers: [
-            {label: "Only when it way my time", points: 1},
+            {label: "Only when it was my time", points: 1},
             {label: "I usually forgot them", points: -1},
             {label: "I washed them before anyone asked", points: 2},
             {label: "I hid them in the oven", points: -2}
@@ -179,7 +179,7 @@ const questions = [
 txtExportButton.addEventListener("click", function(){
     let text = "MY LETTER TO SANTA\n";
     text += "I was " + NQpercentage + "% nice this year\n\n";
-    if(shuffledWishes.length != giftCount) text += "Santa will bring all " + giftCount + " gifts I asked for:\n";
+    if(shuffledWishes.length === giftCount) text += "Santa will bring all " + giftCount + " gifts I asked for:\n";
     else text += "Santa will bring " + giftCount + " out of my " + wishes.length + " wishes:\n";
     for(let i=0; i<giftCount; i++) {
         text += "- " + shuffledWishes[i] + "\n";
@@ -305,8 +305,6 @@ function finish() {
 
     isNice = (NQpercentage >= 60);
 
-    NQpercentage=Math.round((score+(questions.length*2))/(questions.length*4)*100);
-
     resultScore.textContent = NQpercentage;
 
     giftCount = Math.round(NQpercentage / 100 * wishes.length);
@@ -338,6 +336,14 @@ function updateWishList() {
     for(let i=0; i<wishes.length; i++) {
         const li = document.createElement("li");
         li.textContent = wishes[i];
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "X";
+        removeButton.addEventListener("click", function(){
+            wishes.splice(i, 1);
+            updateWishList();
+        });
+        li.appendChild(removeButton);
         wishList.appendChild(li);
     }
     if(wishes.length > 0) {

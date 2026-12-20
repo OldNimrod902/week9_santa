@@ -85,6 +85,16 @@ li {
     font-family: "Playpen Sans", Arial, Helvetica, sans-serif; 
 }
 
+li button {
+    margin-left: auto;
+    font-size: 12px;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    border-radius: 25px;
+    padding: 0px;
+}
+
 button {
     padding: 10px;
     background-color: red;
