@@ -49,7 +49,7 @@ const questions = [
 ]
 
 wishAddButton.addEventListener("click", function(){
-    let text = wishTextInput.value;
+    let text = wishTextInput.value.trim();
     if (text === "") return;
     wishes.push(text);
     wishTextInput.value = "";
@@ -93,9 +93,9 @@ function choseAnswer(points) {
 function finish() {
     finishScreen.classList.remove("hidden");
     questionScreem.classList.add("hidden");
-    if(score >= (questions.length*2/3)) resultName.textContent = "You are on the nice list!";
-    else resultName.textContent = "You are on the naughty list!";
-    resultScore.textContent = "Your NQ (Nice-quotient) is " + (score+(questions.length*2));
+    if(score >= (questions.length*2/3)) resultName.textContent = "nice";
+    else resultName.textContent = "naughty";
+    resultScore.textContent = ((score+(questions.length*2))/(questions.length*4)*100);
 }
 
 function updateWishList() {
