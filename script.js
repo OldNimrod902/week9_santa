@@ -32,6 +32,7 @@ let currentQuestion = 0;
 let score = 0;
 let NQpercentage = 0;
 let certname = "youShouldntSeeThis";
+let isNice = false;
 
 music.volume = 0.5;
 
@@ -110,7 +111,8 @@ certDownloadButton.addEventListener("click", function(){
         link.href = canvas.toDataURL("image/png");
         link.click();
     };
-    img.src = "certificate_nice.png";
+    if(isNice) img.src = "certificate_nice.png";
+    else img.src = "certificate_naughty.png";
 })
 
 restartButton.addEventListener("click", function(){
@@ -174,8 +176,12 @@ function finish() {
     finishScreen.classList.remove("hidden");
     questionScreem.classList.add("hidden");
 
-    if(score >= (questions.length*2/3)) resultName.textContent = "nice";
+    NQpercentage=Math.round((score+(questions.length*2))/(questions.length*4)*100);
+
+    if(NQpercentage >= 60) resultName.textContent = "nice";
     else resultName.textContent = "naughty";
+
+    isNice = (NQpercentage >= 60);
 
     NQpercentage=Math.round((score+(questions.length*2))/(questions.length*4)*100);
 
