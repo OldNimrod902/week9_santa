@@ -11,6 +11,8 @@ const questionText = document.getElementById("question-text");
 const options = document.getElementById("options");
 
 let wishes = [];
+let currentQuestion = 0;
+let score = 0;
 
 const questions = [
     {
@@ -42,7 +44,6 @@ const questions = [
     }
 ]
 
-
 wishAddButton.addEventListener("click", function(){
     let text = wishTextInput.value;
     if (text === "") return;
@@ -59,7 +60,30 @@ wishClearButton.addEventListener("click", function(){
 sendButton.addEventListener("click", function(){
     wishScreen.classList.add("hidden");
     questionScreem.classList.remove("hidden");
+    nextQuestion();
 })
+
+function nextQuestion() {
+    const shownQuestion = questions[currentQuestion];
+    progressText.textContent = "Question " + (currentQuestion+1) + " of " + questions.length;
+    questionText.textContent = shownQuestion.text;
+
+    options.innerHTML = "";
+    for(let i=0; i<shownQuestion.answers.length; i++) {
+        const optionButton = document.createElement("button");
+        optionButton.textContent = shownQuestion.answers[i].label;
+        optionButton.addEventListener("click", function() {
+            choseAnswer(shownQuestion.answers[i].points); 
+        })
+        options.appendChild(optionButton);
+    }
+}
+
+function choseAnswer(points) {
+    score += points;
+    currentQuestion += 1;
+    nextQuestion();
+}
 
 function updateWishList() {
     wishList.innerHTML = "";

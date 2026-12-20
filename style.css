@@ -90,3 +90,9 @@ button:disabled {
 .hidden {
     display: none;
 }
+
+#options button {
+    width: 100%;
+    display: block;
+    margin: 10px;
+}
