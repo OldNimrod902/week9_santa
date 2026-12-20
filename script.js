@@ -13,10 +13,14 @@ const finishScreen = document.getElementById("finish-screen");
 const resultName = document.getElementById("result");
 const resultScore = document.getElementById("result-score");
 
+const music = document.getElementById("music");
+const musicButton = document.getElementById("music-button");
 
 let wishes = [];
 let currentQuestion = 0;
 let score = 0;
+
+music.volume = 0.5;
 
 const questions = [
     {
@@ -65,6 +69,17 @@ const questions = [
         ]
     }
 ]
+
+musicButton.addEventListener("click", function(){
+    if(music.paused) {
+        music.play();
+        musicButton.textContent = "Pause music";
+    }
+    else {
+        music.pause();
+        musicButton.textContent = "Play music";
+    }
+})
 
 wishAddButton.addEventListener("click", function(){
     let text = wishTextInput.value.trim();

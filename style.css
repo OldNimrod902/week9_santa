@@ -106,6 +106,13 @@ button:disabled {
     margin-bottom: 10px;
 }
 
+#music-button {
+    width: 100%;
+    display: block;
+    color: rgb(0, 128, 21);
+    background-color: rgb(195, 255, 195);
+}
+
 hr {
     border-style: dashed;
     color: red;
