@@ -127,12 +127,19 @@ musicButton.addEventListener("click", function(){
     }
 })
 
+wishTextInput.addEventListener("input", function(){
+    if(wishTextInput.value === "") wishAddButton.disabled = true;
+    else wishAddButton.disabled = false;
+})
+
 wishAddButton.addEventListener("click", function(){
     let text = wishTextInput.value.trim();
     if (text === "") return;
     wishes.push(text);
     wishTextInput.value = "";
     updateWishList();
+    wishTextInput.focus();
+    wishAddButton.disabled = true;
 });
 
 wishClearButton.addEventListener("click", function(){
