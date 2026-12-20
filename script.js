@@ -28,6 +28,8 @@ const certButton = document.getElementById("get-certificate-button");
 const certScreen = document.getElementById("certificate-screen");
 const txtExportButton = document.getElementById("txt-export-button");
 
+const countdown = document.getElementById("countdown");
+
 let wishes = [];
 let currentQuestion = 0;
 let score = 0;
@@ -361,3 +363,15 @@ wishTextInput.addEventListener("keydown", function (e) {
         wishAddButton.click();
     }
 })
+
+const now = new Date();
+
+if (now.getMonth() === 11 && now.getDate() === 25) {
+    countdown.textContent = "Merry Christmas!";
+}
+else{
+    let christmas = new Date(now.getFullYear(), 11, 25);
+    const days = Math.ceil((christmas - now) / (1000 * 3600 * 24));
+    if(days === 1) countdown.textContent = "Only one day until Christmas!";
+    else countdown.textContent = days + " days until Christmas!";
+}
