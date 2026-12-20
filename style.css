@@ -223,3 +223,18 @@ img {
     height: auto;
     margin: 10px auto;
 }
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    animation: fall 6s linear;
+    pointer-events: none;
+    text-shadow: 0px 0px 12px rgba(73, 81, 151, 0.377);
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}

@@ -400,3 +400,17 @@ else{
 volumeSilder.addEventListener("input", function(){
     music.volume = volumeSilder.value / 100;
 })
+
+setInterval(function() {
+    const snowflake = document.createElement("div");
+    snowflake.textContent="❄";
+    snowflake.classList.add("snowflake");
+    snowflake.style.left = Math.random() * 95 + "vw";
+    snowflake.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(snowflake);
+
+    setTimeout(function() {
+        snowflake.remove();
+    }, 6000)
+
+}, 300);
