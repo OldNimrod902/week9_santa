@@ -150,6 +150,17 @@ function finish() {
 
     resultGotwishes.textContent = giftCount;
     resulttotalWishes.textContent = wishes.length;
+
+    const shuffledWishes = wishes.slice();
+    shuffledWishes.sort(function() {
+        return Math.random() - 0.5
+    })
+
+    for(let i=0; i<giftCount; i++) {
+        const li = document.createElement("li");
+        li.textContent = shuffledWishes[i];
+        resultWishes.appendChild(li);
+    }
 }
 
 function updateWishList() {
