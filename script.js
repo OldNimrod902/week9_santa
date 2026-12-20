@@ -150,27 +150,27 @@ const questions = [
     {
         text: "How did you spend time online this year?",
         answers: [
+            {label: "Doing homework", points: 1},
             {label: "Mostly memes", points: -1},
             {label: "Building projects for HackClub YSWS's", points: 2},
-            {label: "Doing homework", points: 1},
             {label: "Cyber-bullying", points: -2}
         ]
     },
     {
         text: "What did you do with your pocket money?",
         answers: [
-            {label: "Spent it all on snacks", points: -1},
             {label: "Saved it all", points: 2},
             {label: "Saved some, spent some on useful things", points: 1},
+            {label: "Spent it all on snacks", points: -1},
             {label: "I'm in debt.", points: -2}
         ]
     },
     {
         text: "How did you handle the dishes this year?",
         answers: [
+            {label: "Only when it way my time", points: 1},
             {label: "I usually forgot them", points: -1},
             {label: "I washed them before anyone asked", points: 2},
-            {label: "Only when it way my time", points: 1},
             {label: "I hid them in the oven", points: -2}
         ]
     }
@@ -261,6 +261,10 @@ wishClearButton.addEventListener("click", function(){
 sendButton.addEventListener("click", function(){
     wishScreen.classList.add("hidden");
     questionScreem.classList.remove("hidden");
+    questions.sort(function() {
+        return Math.random() - 0.5
+    })
+    questions.length = 8;
     nextQuestion();
 })
 
@@ -270,6 +274,9 @@ function nextQuestion() {
     questionText.textContent = shownQuestion.text;
 
     options.innerHTML = "";
+    questions[currentQuestion].answers.sort(function() {
+        return Math.random() - 0.5
+    })
     for(let i=0; i<shownQuestion.answers.length; i++) {
         const optionButton = document.createElement("button");
         optionButton.textContent = shownQuestion.answers[i].label;
