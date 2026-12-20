@@ -322,9 +322,9 @@ function finish() {
 
     resultScore.textContent = NQpercentage;
 
-    if(NQpercentage > 90) santaMessage.textContent = "Ho! Ho! Ho! I am very proud of you!";
-    else if(NQpercentage > 60) santaMessage.textContent = "You did great, but next year could be even better!";
-    else if(NQpercentage > 30) santaMessage.textContent = "The coal is being prepared for you!";
+    if(NQpercentage >= 90) santaMessage.textContent = "Ho! Ho! Ho! I am very proud of you!";
+    else if(NQpercentage >= 60) santaMessage.textContent = "You did great, but next year could be even better!";
+    else if(NQpercentage >= 30) santaMessage.textContent = "The coal is being prepared for you!";
     else santaMessage.textContent = "You should be ashamed of yourself! Oh! Oh! Oh!";
 
     giftCount = Math.round(NQpercentage / 100 * wishes.length);
@@ -389,6 +389,7 @@ if (now.getMonth() === 11 && now.getDate() === 25) {
 }
 else{
     let christmas = new Date(now.getFullYear(), 11, 25);
+    if (now>christmas) christmas = new Date(now.getFullYear()+1, 11, 25);
     const days = Math.ceil((christmas - now) / (1000 * 3600 * 24));
     if(days === 1) countdown.textContent = "Only one day until Christmas!";
     else countdown.textContent = days + " days until Christmas!";

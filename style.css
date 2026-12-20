@@ -6,6 +6,10 @@ body {
     cursor: url("cursor.cur"), auto;
 }
 
+input {
+    cursor: url("pointer.cur"), auto;
+}
+
 h1 {
     color: red;
     text-align: center;
@@ -119,6 +123,7 @@ button {
     outline-offset: 10px;
     outline-width: 3px;
     outline-color: rgba(155, 155, 155, 0);
+    cursor: url("pointer.cur"), auto;
 }
 
 button:hover {
