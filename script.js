@@ -29,6 +29,8 @@ const certScreen = document.getElementById("certificate-screen");
 const txtExportButton = document.getElementById("txt-export-button");
 
 const countdown = document.getElementById("countdown");
+const progressBar = document.getElementById("filled-progress-bar");
+
 
 let wishes = [];
 let currentQuestion = 0;
@@ -273,6 +275,7 @@ sendButton.addEventListener("click", function(){
 function nextQuestion() {
     const shownQuestion = questions[currentQuestion];
     progressText.textContent = "Question " + (currentQuestion+1) + " of " + questions.length;
+    progressBar.style.width = ((currentQuestion+1)/questions.length*100) + "%";
     questionText.textContent = shownQuestion.text;
 
     options.innerHTML = "";
