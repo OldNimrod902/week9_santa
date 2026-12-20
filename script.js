@@ -84,13 +84,103 @@ const questions = [
             {label: "Good enough", points: 1},
             {label: "Banned from using the glue", points: -2}
         ]
+    },
+    {
+        text: "Your little cousin with greasy hands ask to play on your PC, what do you do?",
+        answers: [
+            {label: "Give them a controller without batteries in them", points: 1},
+            {label: "Let them play", points: 2},
+            {label: "Tell them to go away", points: -2},
+            {label: "Hope they go away", points: -1}
+        ]
+    },
+    {
+        text: "You found a wallet on the ground. What now?",
+        answers: [
+            {label: "Bring it to the police", points: 2},
+            {label: "Take the cash, return the wallet without any money", points: -1},
+            {label: "Finders keepers", points: -2}
+        ]
+    },
+    {
+        text: "How clean was your room this year?",
+        answers: [
+            {label: "Cleaned it when asked", points: -1},
+            {label: "Spotless, even under the bed", points: 2},
+            {label: "Tidy-ish", points: 1},
+            {label: "There is a floor somewhere, i think", points: -2}
+        ]
+    },
+    {
+        text: "Mom's favourite vase fell down and broke. What do you do?",
+        answers: [
+            {label: "Confess after you got cornered", points: -1},
+            {label: "Confess right away", points: 2},
+            {label: "Try to replace it", points: 1},
+            {label: "Blame the cat", points: -2}
+        ]
+    },
+    {
+        text: "How many times did you say thank you this year?",
+        answers: [
+            {label: "Quite often", points: 1},
+            {label: "I lost count", points: 2},
+            {label: "Only when reminded", points: -1},
+            {label: "They are welcome.", points: -2}
+        ]
+    },
+    {
+        text: "Did you keep your promises this year?",
+        answers: [
+            {label: "I'd say about half", points: -1},
+            {label: "You didn't hear it from me", points: -2},
+            {label: "Mostly", points: 1},
+            {label: "Always", points: 2}
+        ]
+    },
+    {
+        text: "How much time did you spend on your phone this year?",
+        answers: [
+            {label: "Not proud of my screen-time", points: -1},
+            {label: "What color is grass?", points: -2},
+            {label: "Watched some Reels", points: 1},
+            {label: "Only when I got called", points: 2}
+        ]
+    },
+    {
+        text: "How did you spend time online this year?",
+        answers: [
+            {label: "Mostly memes", points: -1},
+            {label: "Building projects for HackClub YSWS's", points: 2},
+            {label: "Doing homework", points: 1},
+            {label: "Cyber-bullying", points: -2}
+        ]
+    },
+    {
+        text: "What did you do with your pocket money?",
+        answers: [
+            {label: "Spent it all on snacks", points: -1},
+            {label: "Saved it all", points: 2},
+            {label: "Saved some, spent some on useful things", points: 1},
+            {label: "I'm in debt.", points: -2}
+        ]
+    },
+    {
+        text: "How did you handle the dishes this year?",
+        answers: [
+            {label: "I usually forgot them", points: -1},
+            {label: "I washed them before anyone asked", points: 2},
+            {label: "Only when it way my time", points: 1},
+            {label: "I hid them in the oven", points: -2}
+        ]
     }
 ]
 
 txtExportButton.addEventListener("click", function(){
     let text = "MY LETTER TO SANTA\n";
     text += "I was " + NQpercentage + "% nice this year\n\n";
-    text += "Santa will bring " + giftCount + " out of my " + wishes.length + " wishes:\n";
+    if(shuffledWishes.length != giftCount) text += "Santa will bring all " + giftCount + " gifts I asked for:\n";
+    else text += "Santa will bring " + giftCount + " out of my " + wishes.length + " wishes:\n";
     for(let i=0; i<giftCount; i++) {
         text += "- " + shuffledWishes[i] + "\n";
     }
