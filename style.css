@@ -18,15 +18,11 @@ h1 {
     border-style: dashed;
     border-width: 3px;
     padding: 10px;
-    box-shadow: 7px 7px 12px var red;
+    box-shadow: 7px 7px 12px red;
     width: 100%;
     max-width: 750px;
     box-sizing: border-box;
     margin: 30px auto;
-}
-
-.letter-input {
-    font-family: "Playpen Sans", Arial, Helvetica, sans-serif;
 }
 
 .container h1{
@@ -45,11 +41,12 @@ h1 {
     border-style: solid;
     border-width: 2px;
     border-radius: 5px;
+    font-family: "Playpen Sans", Arial, Helvetica, sans-serif;
 }
 
 ul {
     list-style: none;
-    padding: none;
+    padding: 0;
     margin: 16px 0;
 }
 
@@ -88,4 +85,8 @@ button:disabled {
 
 #send-to-elves {
     width: 100%;
+}
+
+.hidden {
+    display: none;
 }

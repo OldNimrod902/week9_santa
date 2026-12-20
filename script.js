@@ -4,7 +4,44 @@ const wishList = document.getElementById("wish-list");
 const sendButton = document.getElementById("send-to-elves");
 const wishClearButton = document.getElementById("clear-button");
 
+const wishScreen = document.getElementById("wish-screen");
+const questionScreem = document.getElementById("question-screen");
+const progressText = document.getElementById("progress-text");
+const questionText = document.getElementById("question-text");
+const options = document.getElementById("options");
+
 let wishes = [];
+
+const questions = [
+    {
+        text: "Did you do your chores this year?",
+        answers: [
+            {label: "Every single one!", points: 2},
+            {label: "Sometimes", points: 1},
+            {label: "Only when asked", points: -1},
+            {label: "Not once", points: -2}
+        ]
+    },
+    {
+        text: "How did you treat your friends?",
+        answers: [
+            {label: "Like treasure", points: 2},
+            {label: "Nice", points: 1},
+            {label: "We argued a lot", points: -1},
+            {label: "I stole their cookies and I don't regret it", points: -2}
+        ]
+    },
+    {
+        text: "Do you believe in Santa?",
+        answers: [
+            {label: "Of course!", points: 2},
+            {label: "If he get me nice presents ig", points: 1},
+            {label: "No", points: -1},
+            {label: "I won't even put out milk and cookies for him", points: -2}
+        ]
+    }
+]
+
 
 wishAddButton.addEventListener("click", function(){
     let text = wishTextInput.value;
@@ -17,6 +54,11 @@ wishAddButton.addEventListener("click", function(){
 wishClearButton.addEventListener("click", function(){
     wishes = [];
     updateWishList();
+})
+
+sendButton.addEventListener("click", function(){
+    wishScreen.classList.add("hidden");
+    questionScreem.classList.remove("hidden");
 })
 
 function updateWishList() {
