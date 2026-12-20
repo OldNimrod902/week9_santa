@@ -16,9 +16,16 @@ const resultScore = document.getElementById("result-score");
 const music = document.getElementById("music");
 const musicButton = document.getElementById("music-button");
 
+const restartButton = document.getElementById("restart-button");
+
+const resultWishes = document.getElementById("result-wishes");
+const resultGotwishes = document.getElementById("intro-gifts");
+const resulttotalWishes = document.getElementById("intro-total");
+
 let wishes = [];
 let currentQuestion = 0;
 let score = 0;
+let NQpercentage = 0;
 
 music.volume = 0.5;
 
@@ -69,6 +76,10 @@ const questions = [
         ]
     }
 ]
+
+restartButton.addEventListener("click", function(){
+    location.reload();
+})
 
 musicButton.addEventListener("click", function(){
     if(music.paused) {
@@ -126,9 +137,19 @@ function choseAnswer(points) {
 function finish() {
     finishScreen.classList.remove("hidden");
     questionScreem.classList.add("hidden");
+
     if(score >= (questions.length*2/3)) resultName.textContent = "nice";
     else resultName.textContent = "naughty";
-    resultScore.textContent = Math.round((score+(questions.length*2))/(questions.length*4)*100);
+
+    NQpercentage=Math.round((score+(questions.length*2))/(questions.length*4)*100);
+
+    resultScore.textContent = NQpercentage;
+
+    let giftCount = Math.round(NQpercentage / 100 * wishes.length);
+    if (giftCount < 1) giftCount = 1;
+
+    resultGotwishes.textContent = giftCount;
+    resulttotalWishes.textContent = wishes.length;
 }
 
 function updateWishList() {
