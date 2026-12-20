@@ -23,27 +23,45 @@ const questions = [
         text: "Did you do your chores this year?",
         answers: [
             {label: "Every single one!", points: 2},
-            {label: "Sometimes", points: 1},
+            {label: "Not once", points: -2},
             {label: "Only when asked", points: -1},
-            {label: "Not once", points: -2}
+            {label: "Sometimes", points: 1}
         ]
     },
     {
         text: "How did you treat your friends?",
         answers: [
-            {label: "Like treasure", points: 2},
-            {label: "Nice", points: 1},
             {label: "We argued a lot", points: -1},
-            {label: "I stole their cookies and I don't regret it", points: -2}
+            {label: "Like treasure", points: 2},
+            {label: "I stole their cookies and I don't regret it", points: -2},
+            {label: "Nice", points: 1}
         ]
     },
     {
         text: "Do you believe in Santa?",
         answers: [
-            {label: "Of course!", points: 2},
-            {label: "If he get me nice presents ig", points: 1},
             {label: "No", points: -1},
+            {label: "If he get me nice presents ig", points: 1},
+            {label: "Of course!", points: 2},
             {label: "I won't even put out milk and cookies for him", points: -2}
+        ]
+    },
+    {
+        text: "Are your repo READMEs properly written?",
+        answers: [
+            {label: "They are even color coded!", points: 2},
+            {label: "No images", points: -1},
+            {label: "Mostly", points: 1},
+            {label: "idk, Claude writes them", points: -2}
+        ]
+    },
+    {
+        text: "How did you behave at school?",
+        answers: [
+            {label: "Talked when the teacher spoke", points: -1},
+            {label: "Straight A student", points: 2},
+            {label: "Good enough", points: 1},
+            {label: "Banned from using the glue", points: -2}
         ]
     }
 ]
