@@ -26,6 +26,7 @@ const certNameInput = document.getElementById("name-input");
 const certDownloadButton = document.getElementById("cert-download");
 const certButton = document.getElementById("get-certificate-button");
 const certScreen = document.getElementById("certificate-screen");
+const txtExportButton = document.getElementById("txt-export-button");
 
 let wishes = [];
 let currentQuestion = 0;
@@ -33,6 +34,8 @@ let score = 0;
 let NQpercentage = 0;
 let certname = "youShouldntSeeThis";
 let isNice = false;
+let giftCount = 0;
+let shuffledWishes = [];
 
 music.volume = 0.5;
 
@@ -83,6 +86,28 @@ const questions = [
         ]
     }
 ]
+
+txtExportButton.addEventListener("click", function(){
+    let text = "MY LETTER TO SANTA\n";
+    text += "I was " + NQpercentage + "% nice this year\n\n";
+    text += "Santa will bring " + giftCount + " out of my " + wishes.length + " wishes:\n";
+    for(let i=0; i<giftCount; i++) {
+        text += "- " + shuffledWishes[i] + "\n";
+    }
+    if(shuffledWishes.length != giftCount) {
+        text += "\nSanta thinks I don't deserve:\n";
+        for(let i=giftCount; i<wishes.length; i++) {
+            text += "- " + shuffledWishes[i] + "\n";
+        }
+    }
+
+    const blob = new Blob([text], {type: "text/plain"});
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "my_wishes.txt";
+    link.click();
+    URL.revokeObjectURL(link.href);
+})
 
 certButton.addEventListener("click", function(){
     certButton.disabled=true;
@@ -187,13 +212,13 @@ function finish() {
 
     resultScore.textContent = NQpercentage;
 
-    let giftCount = Math.round(NQpercentage / 100 * wishes.length);
+    giftCount = Math.round(NQpercentage / 100 * wishes.length);
     if (giftCount < 1) giftCount = 1;
 
     resultGotwishes.textContent = giftCount;
     resulttotalWishes.textContent = wishes.length;
 
-    const shuffledWishes = wishes.slice();
+    shuffledWishes = wishes.slice();
     shuffledWishes.sort(function() {
         return Math.random() - 0.5
     })
