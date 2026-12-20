@@ -38,6 +38,8 @@ const santaMessage = document.getElementById("santa-message");
 
 const volumeSilder = document.getElementById("volume-slider");
 
+const questionCountSelect = document.getElementById("question-count");
+
 let wishes = [];
 let currentQuestion = 0;
 let score = 0;
@@ -153,7 +155,7 @@ sendButton.addEventListener("click", function(){
     questions.sort(function() {
         return Math.random() - 0.5
     })
-    questions.length = 8;
+    questions.length = Number(questionCountSelect.value);
     nextQuestion();
 })
 

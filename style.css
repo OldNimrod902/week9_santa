@@ -124,7 +124,7 @@ li button {
     padding: 0px;
 }
 
-button {
+button, select {
     padding: 10px;
     background-color: red;
     color: white;
@@ -140,7 +140,7 @@ button {
     cursor: url("pointer.cur"), auto;
 }
 
-button:hover {
+button:hover , select:hover{
     background-color: rgb(255, 255, 255);
     color: black;
     outline-style: solid;
@@ -154,8 +154,10 @@ button:disabled {
     cursor: not-allowed;
 }
 
+
 #send-to-elves {
     width: 100%;
+    margin-bottom: 10px;
 }
 
 .hidden {
