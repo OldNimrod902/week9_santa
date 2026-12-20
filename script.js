@@ -9,6 +9,10 @@ const questionScreem = document.getElementById("question-screen");
 const progressText = document.getElementById("progress-text");
 const questionText = document.getElementById("question-text");
 const options = document.getElementById("options");
+const finishScreen = document.getElementById("finish-screen");
+const resultName = document.getElementById("result");
+const resultScore = document.getElementById("result-score");
+
 
 let wishes = [];
 let currentQuestion = 0;
@@ -82,7 +86,16 @@ function nextQuestion() {
 function choseAnswer(points) {
     score += points;
     currentQuestion += 1;
-    nextQuestion();
+    if(currentQuestion < questions.length) nextQuestion();
+    else finish()
+}
+
+function finish() {
+    finishScreen.classList.remove("hidden");
+    questionScreem.classList.add("hidden");
+    if(score >= questions.length) resultName.textContent = "You are on the nice list!";
+    else resultName.textContent = "You are on the naughty list!";
+    resultScore.textContent = "Your NQ (Nice-quotient) is " + score;
 }
 
 function updateWishList() {
