@@ -1,7 +1,9 @@
 body {
     font-size: 16px;
     font-family: "Modern Antiqua", Arial, Helvetica, sans-serif;
-    background-color: rgb(164, 255, 255);
+    background-image: linear-gradient(to bottom, rgb(164, 255, 255), rgb(255, 255, 255));
+    background-repeat: no-repeat;
+    cursor: url("cursor.cur"), auto;
 }
 
 h1 {
@@ -17,12 +19,15 @@ h2 {
 
 .container {
     height: auto;
-    background: #ffcfcf;
-    background: linear-gradient(50deg, rgba(255, 207, 207, 1) 0%, rgba(255, 228, 209, 1) 72%, rgba(255, 217, 217, 1) 100%);
-    border-radius: 10px;
+    background: #ffefde;
+    background: radial-gradient(circle, rgba(255, 239, 222, 1) 0%, rgba(227, 182, 150, 1) 100%);
+    border-radius: 7px;
     border-color: red;
     border-style: dashed;
     border-width: 3px;
+    outline-width: 8px;
+    outline-color: rgba(227, 182, 150, 1);
+    outline-style: solid;
     padding: 10px;
     box-shadow: 0px 0px 12px rgba(255, 0, 0, 0.377);
     width: 100%;
@@ -80,11 +85,18 @@ button {
     font-family: "Modern Antiqua", Arial, Helvetica, sans-serif;
     font-size: 16px;
     transition: 0.4s;
+    outline-offset: 10px;
+    outline-width: 3px;
+    outline-color: rgba(155, 155, 155, 0);
 }
 
 button:hover {
-    background-color: rgb(255, 80, 109);
+    background-color: rgb(255, 255, 255);
     color: black;
+    outline-style: solid;
+    outline-offset: 3px;
+    outline-width: 3px;
+    outline-color: rgb(255, 255, 255);
 }
 
 button:disabled {
@@ -113,10 +125,22 @@ button:disabled {
     background-color: rgb(195, 255, 195);
 }
 
+#music-button:hover {
+    width: 100%;
+    display: block;
+    color: rgb(195, 255, 195);
+    background-color: rgb(0, 128, 21);
+}
+
 hr {
     border-style: dashed;
     color: red;
     margin-top: 10px;
     margin-bottom: 10px;
     border-width: 2px;
+}
+
+.crossed {
+    text-decoration: line-through;
+    background-color: rgb(153, 99, 62);
 }

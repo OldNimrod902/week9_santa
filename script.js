@@ -161,6 +161,12 @@ function finish() {
         li.textContent = shuffledWishes[i];
         resultWishes.appendChild(li);
     }
+    for(let i=giftCount; i<shuffledWishes.length; i++) {
+        const li = document.createElement("li");
+        li.textContent = shuffledWishes[i];
+        li.classList.add("crossed");
+        resultWishes.appendChild(li);
+    }
 }
 
 function updateWishList() {
