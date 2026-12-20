@@ -113,7 +113,7 @@ function finish() {
     questionScreem.classList.add("hidden");
     if(score >= (questions.length*2/3)) resultName.textContent = "nice";
     else resultName.textContent = "naughty";
-    resultScore.textContent = ((score+(questions.length*2))/(questions.length*4)*100);
+    resultScore.textContent = Math.round((score+(questions.length*2))/(questions.length*4)*100);
 }
 
 function updateWishList() {
