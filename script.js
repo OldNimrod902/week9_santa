@@ -93,9 +93,9 @@ function choseAnswer(points) {
 function finish() {
     finishScreen.classList.remove("hidden");
     questionScreem.classList.add("hidden");
-    if(score >= questions.length) resultName.textContent = "You are on the nice list!";
+    if(score >= (questions.length*2/3)) resultName.textContent = "You are on the nice list!";
     else resultName.textContent = "You are on the naughty list!";
-    resultScore.textContent = "Your NQ (Nice-quotient) is " + score;
+    resultScore.textContent = "Your NQ (Nice-quotient) is " + (score+(questions.length*2));
 }
 
 function updateWishList() {
