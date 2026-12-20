@@ -31,6 +31,8 @@ const txtExportButton = document.getElementById("txt-export-button");
 const countdown = document.getElementById("countdown");
 const progressBar = document.getElementById("filled-progress-bar");
 
+const presents = document.getElementById("presents");
+const coal = document.getElementById("coal");
 
 let wishes = [];
 let currentQuestion = 0;
@@ -305,8 +307,14 @@ function finish() {
 
     NQpercentage=Math.round((score+(questions.length*2))/(questions.length*4)*100);
 
-    if(NQpercentage >= 60) resultName.textContent = "nice";
-    else resultName.textContent = "naughty";
+    if(NQpercentage >= 60) {
+        resultName.textContent = "nice";
+        presents.classList.remove("hidden");
+    }
+    else {
+        resultName.textContent = "naughty";
+        coal.classList.remove("hidden");
+    }
 
     isNice = (NQpercentage >= 60);
 

@@ -184,3 +184,10 @@ hr {
     padding: 0px;
     transition: 0.4s;
 }
+
+img {
+    display: block;
+    max-width: 80%;
+    height: auto;
+    margin: 10px auto;
+}
