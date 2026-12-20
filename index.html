@@ -38,10 +38,17 @@
         <hr>
         <p style="text-align: center;">Santa got <span id="intro-gifts" style="font-style: italic;">0</span> of your <span id="intro-total" style="font-style: italic;">0</span> wishes!</p>
         <ul id="result-wishes"></ul>
+        <button id="get-certificate-button" style="width: 100%; margin-bottom: 10px;">Get certificate</button>
         <button id="restart-button" style="width: 100%;">Write a new letter</button>
     </div>
-
-    <div class="container">
+    <div class="container hidden" id="certificate-screen">
+        <h2>Download your certificate</h2>
+        <div class="input-row">
+            <input type="text" id="name-input" placeholder="Enter your name for the certificate!">
+            <button id="cert-download" style="padding-left: 20px; padding-right: 20px;">Download certificate</button>
+        </div>
+    </div>
+    <div class="container hidden">
         <audio id="music" src="xmas_music.mp3" loop></audio>
         <button id="music-button">Play background music</button>
     </div>

@@ -55,6 +55,16 @@ h2 {
     font-family: "Playpen Sans", Arial, Helvetica, sans-serif;
 }
 
+#name-input {
+    flex: 1;
+    padding: 5px;
+    border-color: red;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 5px;
+    font-family: "Modern Antiqua", Arial, Helvetica, sans-serif;
+}
+
 ul {
     list-style: none;
     padding: 0;
@@ -130,6 +140,8 @@ button:disabled {
     display: block;
     color: rgb(195, 255, 195);
     background-color: rgb(0, 128, 21);
+    outline-color: rgb(0, 128, 21);
+
 }
 
 hr {

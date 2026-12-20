@@ -22,10 +22,16 @@ const resultWishes = document.getElementById("result-wishes");
 const resultGotwishes = document.getElementById("intro-gifts");
 const resulttotalWishes = document.getElementById("intro-total");
 
+const certNameInput = document.getElementById("name-input");
+const certDownloadButton = document.getElementById("cert-download");
+const certButton = document.getElementById("get-certificate-button");
+const certScreen = document.getElementById("certificate-screen");
+
 let wishes = [];
 let currentQuestion = 0;
 let score = 0;
 let NQpercentage = 0;
+let name = "youShouldntSeeThis";
 
 music.volume = 0.5;
 
@@ -76,6 +82,11 @@ const questions = [
         ]
     }
 ]
+
+certButton.addEventListener("click", function(){
+    certButton.disabled=true;
+    certScreen.classList.remove("hidden");
+})
 
 restartButton.addEventListener("click", function(){
     location.reload();
