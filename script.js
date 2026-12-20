@@ -34,6 +34,8 @@ const progressBar = document.getElementById("filled-progress-bar");
 const presents = document.getElementById("presents");
 const coal = document.getElementById("coal");
 
+const santaMessage = document.getElementById("santa-message");
+
 let wishes = [];
 let currentQuestion = 0;
 let score = 0;
@@ -319,6 +321,11 @@ function finish() {
     isNice = (NQpercentage >= 60);
 
     resultScore.textContent = NQpercentage;
+
+    if(NQpercentage > 90) santaMessage.textContent = "Ho! Ho! Ho! I am very proud of you!";
+    else if(NQpercentage > 60) santaMessage.textContent = "You did great, but next year could be even better!";
+    else if(NQpercentage > 30) santaMessage.textContent = "The coal is being prepared for you!";
+    else santaMessage.textContent = "You should be ashamed of yourself! Oh! Oh! Oh!";
 
     giftCount = Math.round(NQpercentage / 100 * wishes.length);
     if (giftCount < 1) giftCount = 1;

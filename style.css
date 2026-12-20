@@ -40,6 +40,16 @@ h2 {
     color: rgb(105, 22, 22);
 }
 
+.santa {
+    outline: none;
+    border-color: gray;
+    background-color: white;
+    background: radial-gradient(circle, rgb(255, 255, 255) 0%, rgb(255, 249, 249) 100%);
+    border-style: solid;
+    color: gray;
+    margin-top: 0px;
+    box-shadow: none;
+}
 .input-row {
     display: flex;
     flex-wrap: wrap;
