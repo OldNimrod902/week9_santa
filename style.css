@@ -46,7 +46,7 @@ h2 {
 
 .musicplayer {
     position: fixed;
-    bottom: 10px;
+    bottom: 5px;
     left: 50%;
     transform: translateX(-50%);
     max-width: 450px;
