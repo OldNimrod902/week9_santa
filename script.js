@@ -3,7 +3,6 @@ const wishAddButton = document.getElementById("add-button");
 const wishList = document.getElementById("wish-list");
 const sendButton = document.getElementById("send-to-elves");
 const wishClearButton = document.getElementById("clear-button");
-
 const wishScreen = document.getElementById("wish-screen");
 const questionScreem = document.getElementById("question-screen");
 const progressText = document.getElementById("progress-text");
@@ -12,33 +11,25 @@ const options = document.getElementById("options");
 const finishScreen = document.getElementById("finish-screen");
 const resultName = document.getElementById("result");
 const resultScore = document.getElementById("result-score");
-
 const music = document.getElementById("music");
 const musicButton = document.getElementById("music-button");
-
 const restartButton = document.getElementById("restart-button");
-
 const resultWishes = document.getElementById("result-wishes");
 const resultGotwishes = document.getElementById("intro-gifts");
 const resulttotalWishes = document.getElementById("intro-total");
-
 const certNameInput = document.getElementById("name-input");
 const certDownloadButton = document.getElementById("cert-download");
 const certButton = document.getElementById("get-certificate-button");
 const certScreen = document.getElementById("certificate-screen");
 const txtExportButton = document.getElementById("txt-export-button");
-
 const countdown = document.getElementById("countdown");
 const progressBar = document.getElementById("filled-progress-bar");
-
 const presents = document.getElementById("presents");
 const coal = document.getElementById("coal");
-
 const santaMessage = document.getElementById("santa-message");
-
 const volumeSilder = document.getElementById("volume-slider");
-
 const questionCountSelect = document.getElementById("question-count");
+const snowToggle = document.getElementById("snow-toggle");
 
 let wishes = [];
 let currentQuestion = 0;
@@ -290,16 +281,25 @@ volumeSilder.addEventListener("input", function(){
     music.volume = volumeSilder.value / 100;
 })
 
+let isSnowEnabled = true;
+
 setInterval(function() {
-    const snowflake = document.createElement("div");
-    snowflake.textContent="❄";
-    snowflake.classList.add("snowflake");
-    snowflake.style.left = Math.random() * 95 + "vw";
-    snowflake.style.fontSize = (Math.random() * 20 + 10) + "px";
-    document.body.appendChild(snowflake);
+    if (isSnowEnabled) {
+        const snowflake = document.createElement("div");
+        snowflake.textContent="❄";
+        snowflake.classList.add("snowflake");
+        snowflake.style.left = Math.random() * 95 + "vw";
+        snowflake.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(snowflake);
 
-    setTimeout(function() {
-        snowflake.remove();
-    }, 6000)
-
+        setTimeout(function() {
+            snowflake.remove();
+        }, 6000)
+    }
 }, 300);
+
+snowToggle.addEventListener("click", function(){
+    isSnowEnabled = !isSnowEnabled;
+    if(isSnowEnabled) snowToggle.textContent = "Disable snow";
+    else snowToggle.textContent = "Enable snow";
+})
