@@ -263,18 +263,26 @@ wishTextInput.addEventListener("keydown", function (e) {
     }
 })
 
-const now = new Date();
-
-if (now.getMonth() === 11 && now.getDate() === 25) {
-    countdown.textContent = "Merry Christmas!";
-}
-else{
+function updateCountdown() {
+    const now = new Date();
+    if (now.getMonth() === 11 && now.getDate() === 25) {
+        countdown.textContent = "Merry Christmas!";
+        return;
+    }
     let christmas = new Date(now.getFullYear(), 11, 25);
     if (now>christmas) christmas = new Date(now.getFullYear()+1, 11, 25);
-    const days = Math.ceil((christmas - now) / (1000 * 3600 * 24));
-    if(days === 1) countdown.textContent = "Only one day until Christmas!";
-    else countdown.textContent = days + " days until Christmas!";
+    const totalSeconds = (christmas - now) / 1000;
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds%86400)/3600);
+    const minutes = Math.floor((totalSeconds%3600)/60);
+    const seconds = Math.floor((totalSeconds%60));
+
+    countdown.textContent=days + "d " + hours + "h " + minutes + "m " + seconds + "s until Christmas!"
+
 }
+
+updateCountdown();
+setInterval(updateCountdown, 1000)
 
 volumeSilder.addEventListener("input", function(){
     music.volume = volumeSilder.value / 100;
