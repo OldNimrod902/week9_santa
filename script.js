@@ -31,7 +31,7 @@ let wishes = [];
 let currentQuestion = 0;
 let score = 0;
 let NQpercentage = 0;
-let name = "youShouldntSeeThis";
+let certname = "youShouldntSeeThis";
 
 music.volume = 0.5;
 
@@ -86,6 +86,31 @@ const questions = [
 certButton.addEventListener("click", function(){
     certButton.disabled=true;
     certScreen.classList.remove("hidden");
+})
+
+certDownloadButton.addEventListener("click", function(){
+    certname = certNameInput.value.trim();
+    if(certname === "") return;
+
+    const img = new Image();
+    img.onload = function() {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(img, 0, 0);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgb(160, 24, 48)"
+        ctx.font = 'italic 60px "Modern Antiqua", serif';
+        ctx.fillText(certname, 1000, 650);
+
+        const link = document.createElement("a");
+        link.download = "certificate.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    };
+    img.src = "certificate_nice.png";
 })
 
 restartButton.addEventListener("click", function(){
