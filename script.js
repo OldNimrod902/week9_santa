@@ -36,6 +36,8 @@ const coal = document.getElementById("coal");
 
 const santaMessage = document.getElementById("santa-message");
 
+const volumeSilder = document.getElementById("volume-slider");
+
 let wishes = [];
 let currentQuestion = 0;
 let score = 0;
@@ -394,3 +396,7 @@ else{
     if(days === 1) countdown.textContent = "Only one day until Christmas!";
     else countdown.textContent = days + " days until Christmas!";
 }
+
+volumeSilder.addEventListener("input", function(){
+    music.volume = volumeSilder.value / 100;
+})
